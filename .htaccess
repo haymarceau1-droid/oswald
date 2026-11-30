@@ -51,6 +51,13 @@ AddDefaultCharset UTF-8
   Header unset X-Powered-By
 </IfModule>
 
+# ---------- Pages légales : jamais dans les résultats de recherche (double sécurité avec la balise noindex) ----------
+<IfModule mod_headers.c>
+  <FilesMatch "^(mentions-legales|confidentialite)\.html$">
+    Header set X-Robots-Tag "noindex, follow"
+  </FilesMatch>
+</IfModule>
+
 # ---------- Cache ----------
 <IfModule mod_expires.c>
   ExpiresActive On
