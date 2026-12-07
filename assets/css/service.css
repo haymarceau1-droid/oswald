@@ -1250,3 +1250,214 @@
     right: 100%;
   }
 }
+
+/* =========================================================
+   Hero des services : titre et texte côte à côte,
+   grande photo panoramique avec deux encoches découpées
+   (prix en bas à gauche, atouts en haut à droite)
+   ========================================================= */
+.sv-hero {
+  --notch: 22px;
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
+}
+
+.sv-hero__grid {
+  align-items: end;
+  gap: 2rem;
+}
+
+@media (min-width: 960px) {
+  .sv-hero__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+}
+
+.sv-hero__title {
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+}
+
+.sv-hero__side {
+  padding-bottom: 0.4rem;
+}
+
+.sv-hero__side .sv-hero__lede {
+  margin-top: 0;
+}
+
+.sv-hero__side .sv-hero__actions {
+  margin-top: 1.75rem;
+}
+
+.sv-hero__media {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.sv-hero__photo {
+  aspect-ratio: 4 / 3.4;
+  border-radius: 24px;
+  background-position: center 60%;
+  animation: sv-hero-reveal 1.4s var(--ease) 0.15s both;
+}
+
+@media (min-width: 720px) {
+  .sv-hero__photo {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+@keyframes sv-hero-reveal {
+  from {
+    clip-path: inset(10% 6% 0 6% round 24px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 round 24px);
+    opacity: 1;
+  }
+}
+
+/* encoche : bloc de la couleur du fond, angles concaves via dégradés */
+.sv-hero__price,
+.sv-hero__proof {
+  position: absolute;
+  background: var(--surface-deep);
+  box-shadow: none;
+  transform: none;
+}
+
+.sv-hero__price::before,
+.sv-hero__price::after,
+.sv-hero__proof::before,
+.sv-hero__proof::after {
+  content: "";
+  position: absolute;
+  width: var(--notch);
+  height: var(--notch);
+  pointer-events: none;
+}
+
+/* prix : coin bas gauche */
+.sv-hero__price,
+.sv-hero__price:hover {
+  left: 0;
+  bottom: 0;
+  max-width: none;
+  gap: 0.15rem;
+  padding: 1.25rem 2rem 0 0;
+  border-radius: 0 var(--notch) 0 0;
+  background: var(--surface-deep);
+  transform: none;
+}
+
+.sv-hero__price::before {
+  left: 0;
+  bottom: 100%;
+  background: radial-gradient(circle at 100% 0, transparent var(--notch), var(--surface-deep) calc(var(--notch) + 0.5px));
+}
+
+.sv-hero__price::after {
+  left: 100%;
+  bottom: 0;
+  background: radial-gradient(circle at 100% 0, transparent var(--notch), var(--surface-deep) calc(var(--notch) + 0.5px));
+}
+
+.sv-hero__price-label {
+  color: var(--on-dark-muted);
+}
+
+.sv-hero__price-value {
+  color: var(--on-dark);
+  font-weight: 400;
+}
+
+.sv-hero__price .price-num {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--acid);
+  transition: color 0.25s var(--ease);
+}
+
+.sv-hero__price:hover .price-num {
+  color: var(--on-dark);
+}
+
+/* atouts : coin haut droit */
+.sv-hero__proof {
+  top: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 0 1rem 1.5rem;
+  border: 0;
+  border-radius: 0 0 0 var(--notch);
+}
+
+.sv-hero__proof::before {
+  right: 100%;
+  top: 0;
+  background: radial-gradient(circle at 0 100%, transparent var(--notch), var(--surface-deep) calc(var(--notch) + 0.5px));
+}
+
+.sv-hero__proof::after {
+  top: 100%;
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent var(--notch), var(--surface-deep) calc(var(--notch) + 0.5px));
+}
+
+.sv-hero__proof li {
+  padding-top: 0.15rem;
+}
+
+@media (max-width: 719px) {
+  .sv-hero {
+    --notch: 18px;
+  }
+
+  .sv-hero__media {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sv-hero__photo {
+    align-self: stretch;
+  }
+
+  /* le prix remonte dans la photo et garde son encoche */
+  .sv-hero__price,
+  .sv-hero__price:hover {
+    position: relative;
+    margin-top: -2.75rem;
+    padding: 0.9rem 1.25rem 0 0;
+  }
+
+  /* sur mobile, les atouts passent sous la photo */
+  .sv-hero__proof {
+    position: static;
+    padding: 1.25rem 0 0;
+    background: none;
+    border-radius: 0;
+  }
+
+  .sv-hero__proof::before,
+  .sv-hero__proof::after {
+    content: none;
+  }
+
+  .sv-hero__proof {
+    gap: 0.5rem 1.25rem;
+  }
+
+  .sv-hero__proof li,
+  .sv-hero__proof li + li {
+    padding: 0;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero__photo {
+    animation: none;
+  }
+}
