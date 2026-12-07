@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="assets/css/animations.css?v=20261">
   <link rel="stylesheet" href="assets/css/mobilenav.css?v=20260">
   <link rel="stylesheet" href="assets/css/megamenu.css?v=20260">
-  <link rel="stylesheet" href="assets/css/service.css?v=20274">
+  <link rel="stylesheet" href="assets/css/service.css?v=20279">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -302,11 +302,14 @@
 
     <section class="section value sv-value" id="benefices" aria-labelledby="benefices-title">
       <div class="container">
-        <p class="label">Ce que le Care Plan inclut</p>
-        <h2 class="section__title" id="benefices-title">Tout est pris en compte, mois après mois.</h2>
-        <p class="section__lede">La maintenance technique, plus tout ce qui fait progresser votre site. Un interlocuteur unique, un forfait mensuel clair.</p>
-        <div class="value__grid">
-          <article class="value__card">
+        <header class="sv-head">
+          <p class="label">Ce que le Care Plan inclut</p>
+          <h2 class="section__title" id="benefices-title">Tout est pris en compte, <span class="sv-tone">mois après mois.</span></h2>
+          <p class="section__lede">La maintenance technique, plus tout ce qui fait progresser votre site. Un interlocuteur unique, un forfait mensuel clair.</p>
+        </header>
+        <div class="sv-orbit">
+          <div class="sv-orbit__col">
+            <article class="value__card">
             <svg class="icon current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <svg class="current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.0002 22.6298C11.3302 22.6298 10.6502 22.4798 10.1202 22.1698L4.62023 18.9998C2.38023 17.4898 2.24023 17.2598 2.24023 14.8898V9.1098C2.24023 6.7398 2.37023 6.5098 4.57023 5.0198L10.1102 1.8198C11.1602 1.2098 12.8102 1.2098 13.8602 1.8198L19.3802 4.9998C21.6202 6.5098 21.7602 6.7398 21.7602 9.1098V14.8798C21.7602 17.2498 21.6302 17.4798 19.4302 18.9698L13.8902 22.1698C13.3502 22.4798 12.6702 22.6298 12.0002 22.6298ZM12.0002 2.8698C11.5802 2.8698 11.1702 2.9498 10.8802 3.1198L5.38023 6.2998C3.75023 7.3998 3.75023 7.3998 3.75023 9.1098V14.8798C3.75023 16.5898 3.75023 16.5898 5.42023 17.7198L10.8802 20.8698C11.4702 21.2098 12.5402 21.2098 13.1302 20.8698L18.6302 17.6898C20.2502 16.5898 20.2502 16.5898 20.2502 14.8798V9.1098C20.2502 7.3998 20.2502 7.3998 18.5802 6.2698L13.1202 3.1198C12.8302 2.9498 12.4202 2.8698 12.0002 2.8698Z" fill="currentColor"/>
@@ -315,8 +318,8 @@
 </svg>
             <h3>Toute la maintenance incluse</h3>
             <p>Hébergement, SSL, sauvegardes, sécurité, surveillance et mises à jour : la base est déjà couverte.</p>
-          </article>
-          <article class="value__card">
+              </article>
+            <article class="value__card">
             <svg class="icon current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <svg class="current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M21.6602 10.44L20.6802 14.62C19.8402 18.23 18.1802 19.69 15.0602 19.39C14.5602 19.35 14.0202 19.26 13.4702 19.12L11.4002 18.53C7.40021 17.41 5.32021 15.33 6.44021 11.33L7.42021 7.15C7.64021 6.26 7.89021 5.48 8.18021 4.83C9.18021 2.28 11.2002 1.86 14.9402 2.95L17.0102 3.54C21.0102 4.66 23.0902 6.74 21.6602 10.44Z" fill="currentColor"/>
@@ -327,8 +330,8 @@
 </svg>
             <h3>Modifications chaque mois</h3>
             <p>Jusqu'à 3 (Growth) ou 8 (Premium) modifications par mois : textes, photos, prix, sections.</p>
-          </article>
-          <article class="value__card">
+              </article>
+            <article class="value__card">
             <svg class="icon current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <svg class="current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 22.75C6.07 22.75 1.25 17.93 1.25 12C1.25 6.07 6.07 1.25 12 1.25C17.93 1.25 22.75 6.07 22.75 12C22.75 17.93 17.93 22.75 12 22.75ZM12 2.75C6.9 2.75 2.75 6.9 2.75 12C2.75 17.1 6.9 21.25 12 21.25C17.1 21.25 21.25 17.1 21.25 12C21.25 6.9 17.1 2.75 12 2.75Z" fill="currentColor"/>
@@ -337,8 +340,14 @@
 </svg>
             <h3>Référencement Google et IA</h3>
             <p>SEO technique, suivi de votre visibilité dans les IA (ChatGPT, Gemini…) et optimisation continue.</p>
-          </article>
-          <article class="value__card">
+              </article>
+          </div>
+          <div class="sv-orbit__core">
+            <img class="sv-orbit__mark" src="assets/brand/icone-fond-clair.svg" alt="" width="120" height="120" loading="lazy">
+            <p class="sv-orbit__note">Un seul interlocuteur pour faire vivre votre site.</p>
+          </div>
+          <div class="sv-orbit__col">
+            <article class="value__card">
             <svg class="icon current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <svg class="current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M20.5 10.19H17.61C15.24 10.19 13.31 8.26 13.31 5.89V3C13.31 2.45 12.86 2 12.31 2H8.07C4.99 2 2.5 4 2.5 7.57V16.43C2.5 20 4.99 22 8.07 22H15.93C19.01 22 21.5 20 21.5 16.43V11.19C21.5 10.64 21.05 10.19 20.5 10.19Z" fill="currentColor"/>
@@ -347,8 +356,8 @@
 </svg>
             <h3>Statistiques et bilans</h3>
             <p>Analytics et bilan chiffré envoyé par email : chaque trimestre en Growth, chaque mois en Premium.</p>
-          </article>
-          <article class="value__card">
+              </article>
+            <article class="value__card">
             <svg class="icon current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <svg class="current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M14.55 22.42C14.22 22.42 13.91 22.2 13.82 21.86C13.71 21.46 13.95 21.05 14.36 20.94C18.42 19.87 21.25 16.19 21.25 11.99C21.25 6.89 17.1 2.74 12 2.74C7.67 2.74 4.83 5.27 3.5 6.8H6.44C6.85 6.8 7.19 7.14 7.19 7.55C7.19 7.96 6.86 8.31 6.44 8.31H2.01C1.96 8.31 1.87 8.3 1.8 8.28C1.71 8.25 1.63 8.21 1.56 8.16C1.47 8.1 1.4 8.02 1.35 7.93C1.3 7.84 1.26 7.73 1.25 7.62C1.25 7.59 1.25 7.57 1.25 7.54V3C1.25 2.59 1.59 2.25 2 2.25C2.41 2.25 2.75 2.59 2.75 3V5.39C4.38 3.64 7.45 1.25 12 1.25C17.93 1.25 22.75 6.07 22.75 12C22.75 16.88 19.46 21.16 14.74 22.4C14.68 22.41 14.61 22.42 14.55 22.42Z" fill="currentColor"/>
@@ -357,8 +366,8 @@
 </svg>
             <h3>Conversion et conseils</h3>
             <p>Améliorations pour obtenir plus de contacts, conseils stratégiques et suivi de la performance (Premium).</p>
-          </article>
-          <article class="value__card">
+              </article>
+            <article class="value__card">
             <svg class="icon current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <svg class="current-color" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 22.75C11.3 22.75 10.59 22.48 10.06 21.95L8.35001 20.26C7.92001 19.84 7.35999 19.61 6.75999 19.61H6C3.93 19.61 2.25 17.94 2.25 15.89V4.97998C2.25 2.92998 3.93 1.26001 6 1.26001H18C20.07 1.26001 21.75 2.92998 21.75 4.97998V15.89C21.75 17.94 20.07 19.61 18 19.61H17.24C16.64 19.61 16.07 19.84 15.65 20.26L13.94 21.95C13.41 22.48 12.7 22.75 12 22.75ZM6 2.75C4.76 2.75 3.75 3.74997 3.75 4.96997V15.88C3.75 17.11 4.76 18.1 6 18.1H6.75999C7.75999 18.1 8.7 18.4899 9.41 19.1899L11.12 20.88C11.61 21.36 12.4 21.36 12.89 20.88L14.6 19.1899C15.31 18.4899 16.25 18.1 17.25 18.1H18C19.24 18.1 20.25 17.1 20.25 15.88V4.96997C20.25 3.73997 19.24 2.75 18 2.75H6Z" fill="currentColor"/>
@@ -369,15 +378,19 @@
 </svg>
             <h3>Support prioritaire</h3>
             <p>Vos demandes passent en premier, avec un interlocuteur unique qui connaît votre site.</p>
-          </article>
+              </article>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section method sv-method" id="methode" aria-labelledby="methode-title">
       <div class="container">
-        <p class="label">Méthode</p>
-        <h2 class="section__title" id="methode-title">Comment le projet se déroule.</h2>
+        <header class="sv-head">
+          <p class="label">Méthode</p>
+          <h2 class="section__title" id="methode-title">Comment le projet <span class="sv-tone">se déroule.</span></h2>
+          <p class="section__lede">Des étapes claires, un point à chaque fin d'étape : vous savez toujours où en est votre projet.</p>
+        </header>
         <ol class="method__list">
           <li class="method__step">
             <h3>Mise en place</h3>

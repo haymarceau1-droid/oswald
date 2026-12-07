@@ -762,7 +762,5 @@
 
 /* « Sur devis » n'est pas un montant : pas de Clash Grotesk */
 .pricing__amount--text {
-  font-family: var(--font);
-  font-weight: 500;
-  letter-spacing: -0.05em;
+  font-family: var(--font-logo);
 }
