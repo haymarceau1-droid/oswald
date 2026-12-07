@@ -126,6 +126,25 @@
     });
   }
 
+  /* ---------- Méga-menu : choix de la catégorie ---------- */
+  var mega = document.querySelector(".mega");
+  if (mega) {
+    var cats = mega.querySelectorAll(".mega__cat");
+    var pickCat = function (btn) {
+      mega.setAttribute("data-active", btn.getAttribute("data-cat"));
+      cats.forEach(function (c) {
+        var on = c === btn;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+    };
+    cats.forEach(function (btn) {
+      btn.addEventListener("mouseenter", function () { pickCat(btn); });
+      btn.addEventListener("focus", function () { pickCat(btn); });
+      btn.addEventListener("click", function () { pickCat(btn); });
+    });
+  }
+
   /* ---------- Dropdown Services (desktop) ---------- */
   if (servicesLink && servicesParent) {
     servicesParent.addEventListener("mouseenter", function () {
