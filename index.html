@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="assets/css/megamenu.css?v=20270">
   <link rel="stylesheet" href="assets/css/pricing.css?v=20268">
   <link rel="stylesheet" href="assets/css/process.css?v=20260">
-  <link rel="stylesheet" href="assets/css/projects.css?v=20262">
+  <link rel="stylesheet" href="assets/css/projects.css?v=20263">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -492,16 +492,47 @@
       <div class="container">
         <p class="label">Réalisations</p>
         <h2 class="section__title" id="realisations-title">Des sites concrets, pensés pour servir.</h2>
-        <p class="section__lede">Une sélection de projets conçus par Oswald Solutions.</p>
-        <div class="projects__stage">
-          <div class="projects__blur" aria-hidden="true" inert>
-            <div class="projects__grid" id="projects-grid"></div>
-            <p class="projects__more"><a class="btn btn--outline" href="realisations.html"><span class="btn__label"><span class="btn__text">Voir les réalisations</span><span class="btn__text btn__text--dupe" aria-hidden="true">Voir les réalisations</span></span></a></p>
-          </div>
-          <div class="projects__soon" role="status">
-            <span class="projects__soon-badge">Bientôt</span>
-            <p class="projects__soon-title">Cette section arrive bientôt.</p>
-            <p class="projects__soon-text">Nous préparons une sélection de nos projets. Elle sera très prochainement en ligne.</p>
+        <p class="section__lede">Quelques sites conçus et mis en ligne par Oswald Solutions.</p>
+        <div class="showcase" aria-roledescription="carrousel" aria-label="Sites réalisés">
+          <ul class="showcase__track">
+            <li class="showcase__slide is-active" aria-roledescription="diapositive" aria-label="1 sur 3">
+              <figure class="showcase__frame">
+                <div class="showcase__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <img src="assets/img/realisations/talaria.webp" alt="Page d'accueil du site Talaria" width="1674" height="885" loading="lazy" decoding="async">
+              </figure>
+              <div class="showcase__caption">
+                <p class="showcase__name">Talaria</p>
+                <p class="showcase__type">Application de voyage entre amis</p>
+              </div>
+            </li>
+            <li class="showcase__slide" aria-roledescription="diapositive" aria-label="2 sur 3">
+              <figure class="showcase__frame">
+                <div class="showcase__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <img src="assets/img/realisations/grand-angle-optique.webp" alt="Page d'accueil du site Grand Angle Optique" width="1652" height="853" loading="lazy" decoding="async">
+              </figure>
+              <div class="showcase__caption">
+                <p class="showcase__name">Grand Angle Optique</p>
+                <p class="showcase__type">Opticien indépendant, Angers</p>
+              </div>
+            </li>
+            <li class="showcase__slide" aria-roledescription="diapositive" aria-label="3 sur 3">
+              <figure class="showcase__frame">
+                <div class="showcase__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                <img src="assets/img/realisations/godot-et-fils.webp" alt="Page d'accueil du site Godot &amp; Fils" width="1661" height="882" loading="lazy" decoding="async">
+              </figure>
+              <div class="showcase__caption">
+                <p class="showcase__name">Godot &amp; Fils</p>
+                <p class="showcase__type">Achat et vente d'or, Chartres</p>
+              </div>
+            </li>
+          </ul>
+          <div class="showcase__controls">
+            <p class="showcase__count" aria-live="polite"><span class="showcase__current">01</span> / 03</p>
+            <div class="showcase__dots"><button type="button" class="showcase__dot is-active" aria-label="Voir le projet 1"><span></span></button><button type="button" class="showcase__dot" aria-label="Voir le projet 2"><span></span></button><button type="button" class="showcase__dot" aria-label="Voir le projet 3"><span></span></button></div>
+            <div class="showcase__nav">
+              <button type="button" class="showcase__btn showcase__btn--prev" aria-label="Projet précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button type="button" class="showcase__btn showcase__btn--next" aria-label="Projet suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
           </div>
         </div>
       </div>
@@ -958,7 +989,7 @@
       <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/>
     </svg>
   </a>
-  <script src="assets/js/main.js?v=20265" defer></script>
+  <script src="assets/js/main.js?v=20266" defer></script>
   <script src="assets/js/animations.js?v=20261" defer></script>
   <script src="assets/data/chateau-ascii.js?v=4" defer></script>
   <script src="assets/data/statue-ascii.js?v=3" defer></script>

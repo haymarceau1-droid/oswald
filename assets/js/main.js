@@ -507,3 +507,77 @@
     });
   }
 })();
+
+/* ---------- Réalisations : carrousel horizontal, un projet à la fois ---------- */
+(function () {
+  var root = document.querySelector(".showcase");
+  if (!root) return;
+  var track = root.querySelector(".showcase__track");
+  var slides = root.querySelectorAll(".showcase__slide");
+  var dots = root.querySelectorAll(".showcase__dot");
+  var current = root.querySelector(".showcase__current");
+  var DELAY = 5000;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var index = 0, timer = null, hovered = false, inView = false;
+  root.style.setProperty("--showcase-delay", DELAY + "ms");
+
+  var go = function (i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = "translateX(" + (-slides[index].offsetLeft) + "px)";
+    slides.forEach(function (s, k) {
+      s.classList.toggle("is-active", k === index);
+      s.setAttribute("aria-hidden", k === index ? "false" : "true");
+    });
+    dots.forEach(function (d, k) {
+      d.classList.remove("is-active");
+      d.classList.toggle("is-done", k < index);
+      if (k === index) { void d.offsetWidth; d.classList.add("is-active"); }
+    });
+    current.textContent = String(index + 1).padStart(2, "0");
+    schedule();
+  };
+
+  var schedule = function () {
+    clearTimeout(timer);
+    var paused = hovered || !inView || reduce;
+    root.classList.toggle("is-paused", paused);
+    if (!paused) timer = setTimeout(function () { go(index + 1); }, DELAY);
+  };
+
+  root.querySelector(".showcase__btn--prev").addEventListener("click", function () { go(index - 1); });
+  root.querySelector(".showcase__btn--next").addEventListener("click", function () { go(index + 1); });
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+  slides.forEach(function (s, k) {
+    s.addEventListener("click", function () { if (k !== index) go(k); });
+  });
+
+  root.addEventListener("mouseenter", function () { hovered = true; schedule(); });
+  root.addEventListener("mouseleave", function () { hovered = false; go(index); });
+
+  /* glisser du doigt */
+  var startX = null;
+  track.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) go(index); else schedule();
+    }, { threshold: 0.35 }).observe(root);
+  } else {
+    inView = true;
+  }
+
+  window.addEventListener("resize", function () {
+    track.style.transition = "none";
+    track.style.transform = "translateX(" + (-slides[index].offsetLeft) + "px)";
+    requestAnimationFrame(function () { track.style.transition = ""; });
+  });
+
+  go(0);
+})();
