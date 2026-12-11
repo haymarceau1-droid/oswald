@@ -276,6 +276,7 @@
     ".problem__list li",
     ".problem__outro",
     ".value__card",
+    ".pb-pillar",
     ".service-card",
     ".method__step",
     ".method__outro",
@@ -298,6 +299,8 @@
   var targets = document.querySelectorAll(REVEAL_SELECTOR);
   var stagger = function (el) {
     if (el.classList.contains("value__card") ||
+        el.classList.contains("pb-pillar") ||
+        el.parentNode.classList.contains("problem__list") ||
         el.classList.contains("service-card") ||
         el.classList.contains("method__step") ||
         el.classList.contains("price-row") ||
