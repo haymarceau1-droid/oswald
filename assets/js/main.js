@@ -193,11 +193,7 @@
         for (var ci = 0; ci < text.length; ci++) {
           if (text[ci] === " ") {
             curWord = null;
-            var sp = document.createElement("span");
-            sp.className = "hero__char" + (isAcc ? " hero__char--accent" : "");
-            sp.textContent = " ";
-            heroTitle.appendChild(sp);
-            chars.push(sp);
+            heroTitle.appendChild(document.createTextNode(" "));
           } else {
             if (!curWord) {
               curWord = document.createElement("span");
@@ -593,7 +589,7 @@
   go(0);
 })();
 
-/* ---------- Titre hero : le type d'activité change toutes les 3 secondes ---------- */
+/* ---------- Titre hero : le type d'activité change, lettre par lettre ---------- */
 (function () {
   var slot = document.querySelector(".hero-rot__slot");
   if (!slot) return;
@@ -621,8 +617,27 @@
     ["start-up", "f", '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>']
   ];
 
+  var STEP = 22;      /* décalage entre deux lettres (ms) */
+  var EVERY = 2200;   /* durée d'affichage d'un mot (ms) */
   var index = 0;
+
+  var build = function (text) {
+    var w = document.createElement("span");
+    w.className = "hero-rot__word";
+    for (var i = 0; i < text.length; i++) {
+      var c = document.createElement("span");
+      c.className = "hero-rot__ch";
+      c.textContent = text[i] === " " ? " " : text[i];
+      c.style.transitionDelay = i * STEP + "ms";
+      w.appendChild(c);
+    }
+    return w;
+  };
+
   var current = words.querySelector(".hero-rot__word");
+  var first = build(current.textContent);
+  words.replaceChild(first, current);
+  current = first;
 
   var fitWidth = function (el) {
     words.style.width = el.getBoundingClientRect().width + "px";
@@ -632,26 +647,29 @@
     index = (index + 1) % ITEMS.length;
     var item = ITEMS[index];
 
-    var incoming = document.createElement("span");
-    incoming.className = "hero-rot__word is-enter";
-    incoming.textContent = item[0];
+    var incoming = build(item[0]);
+    incoming.classList.add("is-enter");
     words.appendChild(incoming);
     fitWidth(incoming);
 
-    current.classList.add("is-out");
     var old = current;
-    setTimeout(function () { old.remove(); }, 700);
+    old.classList.add("is-out");
+    setTimeout(function () { old.remove(); }, 1100);
 
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { incoming.classList.remove("is-enter"); });
     });
     current = incoming;
 
-    iconBox.classList.add("is-swap");
+    iconBox.classList.add("is-out");
     setTimeout(function () {
       iconBox.innerHTML = svg(item[2]);
-      iconBox.classList.remove("is-swap");
-    }, 260);
+      iconBox.classList.remove("is-out");
+      iconBox.classList.add("is-enter");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { iconBox.classList.remove("is-enter"); });
+      });
+    }, 220);
 
     if (agree) {
       var text = item[1] === "f" ? "e" : "";
@@ -660,7 +678,7 @@
         setTimeout(function () {
           agree.textContent = text;
           agree.classList.remove("is-swap");
-        }, 260);
+        }, 220);
       }
     }
   };
@@ -668,7 +686,7 @@
   var timer = null;
   var start = function () {
     if (timer) return;
-    timer = setInterval(next, 3000);
+    timer = setInterval(next, EVERY);
   };
   var stop = function () {
     clearInterval(timer);
@@ -684,5 +702,5 @@
   setTimeout(function () {
     fitWidth(current);
     start();
-  }, 2600);
+  }, 2200);
 })();
