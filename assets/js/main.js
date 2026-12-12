@@ -186,37 +186,48 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!reduceMotion) {
-      var accentSpan = heroTitle.querySelector(".accent");
-      var accentText = accentSpan ? accentSpan.textContent : "";
-      var fullText = heroTitle.textContent.replace(/\s+/g, " ").trim();
-      var aStart = accentText ? fullText.indexOf(accentText) : -1;
-      var aEnd = aStart + accentText.length;
-
       var chars = [];
-      heroTitle.textContent = "";
-      var curWord = null;
-      for (var ci = 0; ci < fullText.length; ci++) {
-        var isAcc = ci >= aStart && ci < aEnd;
-        if (fullText[ci] === " ") {
-          curWord = null;
-          var sp = document.createElement("span");
-          sp.className = "hero__char" + (isAcc ? " hero__char--accent" : "");
-          sp.textContent = " ";
-          heroTitle.appendChild(sp);
-          chars.push(sp);
-        } else {
-          if (!curWord) {
-            curWord = document.createElement("span");
-            curWord.className = "hero__word";
-            heroTitle.appendChild(curWord);
+      var aStart = -1;
+      var addChars = function (text, isAcc) {
+        var curWord = null;
+        for (var ci = 0; ci < text.length; ci++) {
+          if (text[ci] === " ") {
+            curWord = null;
+            var sp = document.createElement("span");
+            sp.className = "hero__char" + (isAcc ? " hero__char--accent" : "");
+            sp.textContent = " ";
+            heroTitle.appendChild(sp);
+            chars.push(sp);
+          } else {
+            if (!curWord) {
+              curWord = document.createElement("span");
+              curWord.className = "hero__word";
+              heroTitle.appendChild(curWord);
+            }
+            var ch = document.createElement("span");
+            ch.className = "hero__char" + (isAcc ? " hero__char--accent" : "");
+            ch.textContent = text[ci];
+            curWord.appendChild(ch);
+            chars.push(ch);
           }
-          var ch = document.createElement("span");
-          ch.className = "hero__char" + (isAcc ? " hero__char--accent" : "");
-          ch.textContent = fullText[ci];
-          curWord.appendChild(ch);
-          chars.push(ch);
         }
-      }
+      };
+
+      /* les éléments animés à part (mot qui change, accord) restent entiers */
+      var parts = Array.prototype.slice.call(heroTitle.childNodes);
+      heroTitle.textContent = "";
+      parts.forEach(function (n) {
+        if (n.nodeType === 3) {
+          addChars(n.textContent.replace(/\s+/g, " "), false);
+        } else if (n.classList.contains("hero-rot") || n.classList.contains("hero-keep")) {
+          n.classList.add("hero__char");
+          heroTitle.appendChild(n);
+          chars.push(n);
+        } else {
+          if (n.classList.contains("accent")) aStart = chars.length;
+          addChars(n.textContent.replace(/[ \t\n]+/g, " "), n.classList.contains("accent"));
+        }
+      });
 
       var revealStarted = false;
       var ci = 0;
@@ -241,7 +252,7 @@
           acc -= CHAR_DELAY;
           chars[ci].classList.add("is-in");
           ci++;
-          if (ci === aStart) {
+          if (aStart > 0 && ci === aStart) {
             lastPause = now + PAUSE;
             acc = 0;
             break;
@@ -580,4 +591,98 @@
   });
 
   go(0);
+})();
+
+/* ---------- Titre hero : le type d'activité change toutes les 3 secondes ---------- */
+(function () {
+  var slot = document.querySelector(".hero-rot__slot");
+  if (!slot) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var words = slot.querySelector(".hero-rot__words");
+  var iconBox = slot.querySelector(".hero-rot__icon");
+  var agree = document.querySelector(".hero-agree");
+
+  var svg = function (d) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>";
+  };
+
+  /* f : féminin (« représentée »), m : masculin (« représenté ») */
+  var ITEMS = [
+    ["entreprise", "f", '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/>'],
+    ["commerce", "m", '<path d="M4 10v10h16V10"/><path d="M3 10 5 4h14l2 6"/><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/>'],
+    ["restaurant", "m", '<path d="M5 3v6a2.5 2.5 0 0 0 5 0V3M7.5 3v18"/><path d="M18 21V3c-2.2 1-3.5 4-3.5 8h3.5"/>'],
+    ["boutique en ligne", "f", '<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>'],
+    ["cabinet", "m", '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5h6V6H9zM9 11h6M9 15h4"/>'],
+    ["salon", "m", '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.6 20 18M8 16.4 20 6"/>'],
+    ["atelier", "m", '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/>'],
+    ["association", "f", '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'],
+    ["hôtel", "m", '<path d="M3 5v15M3 16h18v4M21 16v-3.5a3 3 0 0 0-3-3h-7V16"/><circle cx="7" cy="12" r="1.8"/>'],
+    ["start-up", "f", '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>']
+  ];
+
+  var index = 0;
+  var current = words.querySelector(".hero-rot__word");
+
+  var fitWidth = function (el) {
+    words.style.width = el.getBoundingClientRect().width + "px";
+  };
+
+  var next = function () {
+    index = (index + 1) % ITEMS.length;
+    var item = ITEMS[index];
+
+    var incoming = document.createElement("span");
+    incoming.className = "hero-rot__word is-enter";
+    incoming.textContent = item[0];
+    words.appendChild(incoming);
+    fitWidth(incoming);
+
+    current.classList.add("is-out");
+    var old = current;
+    setTimeout(function () { old.remove(); }, 700);
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { incoming.classList.remove("is-enter"); });
+    });
+    current = incoming;
+
+    iconBox.classList.add("is-swap");
+    setTimeout(function () {
+      iconBox.innerHTML = svg(item[2]);
+      iconBox.classList.remove("is-swap");
+    }, 260);
+
+    if (agree) {
+      var text = item[1] === "f" ? "e" : "";
+      if (agree.textContent !== text) {
+        agree.classList.add("is-swap");
+        setTimeout(function () {
+          agree.textContent = text;
+          agree.classList.remove("is-swap");
+        }, 260);
+      }
+    }
+  };
+
+  var timer = null;
+  var start = function () {
+    if (timer) return;
+    timer = setInterval(next, 3000);
+  };
+  var stop = function () {
+    clearInterval(timer);
+    timer = null;
+  };
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stop(); else start();
+  });
+  window.addEventListener("resize", function () { fitWidth(current); });
+
+  /* on attend que le titre ait fini d'apparaître */
+  setTimeout(function () {
+    fitWidth(current);
+    start();
+  }, 2600);
 })();

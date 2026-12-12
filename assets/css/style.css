@@ -3598,3 +3598,86 @@ body.nav-open .site-header::before {
 canvas.services__statue {
   opacity: 0.95;
 }
+
+/* ---------- Titre hero : type d'activité qui change, avec son icône ---------- */
+.hero-rot,
+.hero-rot.hero__char {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-rot__slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  vertical-align: bottom;
+}
+
+.hero-rot__icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 0.92em;
+  height: 0.92em;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--acid);
+  color: var(--surface-deep);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.hero-rot__icon svg {
+  width: 52%;
+  height: 52%;
+}
+
+.hero-rot__icon.is-swap {
+  transform: scale(0.4) rotate(-90deg);
+  opacity: 0;
+}
+
+.hero-rot__words {
+  position: relative;
+  display: inline-grid;
+  overflow: visible;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-rot__word {
+  grid-area: 1 / 1;
+  justify-self: start;
+  white-space: nowrap;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-rot__word.is-enter {
+  opacity: 0;
+  transform: translateY(0.55em);
+  filter: blur(6px);
+}
+
+.hero-rot__word.is-out {
+  opacity: 0;
+  transform: translateY(-0.55em);
+  filter: blur(6px);
+}
+
+.hero-agree {
+  display: inline-block;
+  transition: opacity 0.25s ease;
+}
+
+.hero-agree.is-swap {
+  opacity: 0;
+}
+
+/* mobile : le mot passe sous « Votre » pour tenir dans la largeur */
+@media (max-width: 559px) {
+  .hero-rot__slot {
+    display: flex;
+    width: fit-content;
+    font-size: 0.9em;
+  }
+}
