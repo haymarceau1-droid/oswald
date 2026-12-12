@@ -3613,6 +3613,8 @@ canvas.services__statue {
   margin-left: 0.06em;
   overflow: hidden;
   padding: 0 0.3em 0 0.2em;
+  transform: rotate(-2deg);
+  transform-origin: 0 60%;
   border: 1px solid rgba(248, 245, 116, 0.22);
   border-radius: 0.26em;
   background: linear-gradient(180deg, rgba(248, 245, 116, 0.09), rgba(248, 245, 116, 0.03));
