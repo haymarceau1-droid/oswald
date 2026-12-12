@@ -3698,3 +3698,14 @@ canvas.services__statue {
     font-size: 0.84em;
   }
 }
+
+/* logo d'en-tête : texte seul, sans l'icône */
+.logo__img--text {
+  height: 34px;
+}
+
+@media (max-width: 767px) {
+  .logo__img--text {
+    height: 29px;
+  }
+}
