@@ -3709,3 +3709,55 @@ canvas.services__statue {
     height: 29px;
   }
 }
+
+/* ---------- Hero : tête de statue et avion (tirés au sort avec le château) ---------- */
+.hero__chateau[data-art="tete"],
+.hero__chateau[data-art="avion"] {
+  opacity: 1;
+}
+
+.hero__chateau[data-art="tete"] {
+  width: 900px;
+  transform: translateX(10%);
+}
+
+.hero__chateau[data-art="avion"] {
+  width: 940px;
+  transform: translate(12%, -62%);
+}
+
+@media (max-width: 1199px) {
+  .hero__chateau[data-art="tete"] {
+    width: 700px;
+    transform: translateX(-4%);
+  }
+
+  .hero__chateau[data-art="avion"] {
+    width: 700px;
+    transform: translate(0, -62%);
+  }
+}
+
+@media (max-width: 809px) {
+  .hero__chateau[data-art="tete"] {
+    width: 520px;
+    transform: translateX(-12%);
+  }
+
+  .hero__chateau[data-art="avion"] {
+    width: 480px;
+    transform: translate(-8%, -120%);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__chateau[data-art="tete"] {
+    width: 500px;
+    transform: translateX(-22%);
+  }
+
+  .hero__chateau[data-art="avion"] {
+    width: 440px;
+    transform: translate(-16%, -90%);
+  }
+}

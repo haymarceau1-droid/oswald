@@ -1,4 +1,4 @@
-/* Dessins ASCII animés : château d'Angers (hero) et statue (section Services).
+/* Dessins ASCII animés : hero (château d'Angers, tête de statue ou avion, tirés au sort à chaque chargement) et statue (section Services).
    Les grilles viennent de assets/data/*-ascii.js (générées par scripts/generate-ascii.mjs).
 
    Animation :
@@ -238,12 +238,28 @@
   };
 
   /* ---------- les deux dessins ---------- */
-  var castle = document.querySelector("canvas.hero__chateau");
-  if (castle && window.CHATEAU_ASCII) {
-    createArt({
-      canvas: castle, data: window.CHATEAU_ASCII, aspect: 941 / 1672,
+  /* hero : un dessin tiré au sort à chaque chargement (château, tête de statue, avion) */
+  var hero = document.querySelector("canvas.hero__chateau");
+  if (hero) {
+    var ARTS = [];
+    if (window.CHATEAU_ASCII) ARTS.push({
+      key: "chateau", data: window.CHATEAU_ASCII, aspect: 941 / 1672,
       rgb: "248,245,116", hotRgb: "255,254,226", diag: 0.55, build: 3400, sweep: 12000
     });
+    if (window.TETE_ASCII) ARTS.push({
+      key: "tete", data: window.TETE_ASCII, aspect: 395 / 500,
+      rgb: "248,245,116", hotRgb: "255,254,226", diag: 0.4, build: 3000, sweep: 11000
+    });
+    if (window.AVION_ASCII) ARTS.push({
+      key: "avion", data: window.AVION_ASCII, aspect: 193 / 400,
+      rgb: "248,245,116", hotRgb: "255,254,226", diag: 0.6, build: 2600, sweep: 10000
+    });
+    if (ARTS.length) {
+      var pick = ARTS[Math.floor(Math.random() * ARTS.length)];
+      hero.setAttribute("data-art", pick.key);
+      pick.canvas = hero;
+      createArt(pick);
+    }
   }
 
   var statue = document.querySelector("canvas.services__statue");
